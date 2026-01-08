@@ -547,7 +547,7 @@
             document.getElementById('dealsNeeded').textContent = Math.round(dealsNeeded * 10) / 10;
             document.getElementById('timeline').textContent = timeline + ' mo';
             document.getElementById('leadsNeeded').textContent = Math.round(leadsNeeded);
-            document.getElementById('emailsNeeded').textContent = Math.round(emailsNeeded).toLocaleString();
+            document.getElementById('emailsNeeded').textContent = Math.ceil(emailsNeeded).toLocaleString();
             document.getElementById('opportunitiesNeeded').textContent = Math.round(opportunitiesNeeded);
             document.getElementById('outreachVolume').textContent = Math.round(outreachVolume).toLocaleString();
             document.getElementById('dailyQuota').textContent = dailyQuota;
