@@ -432,6 +432,12 @@
                 </div>
 
                 <div class="result-card">
+                    <div class="result-label">Email Addresses to Acquire</div>
+                    <div class="result-value highlight" id="emailsNeeded">0</div>
+                    <div class="input-helper">Based on 20% open rate, 3% reply rate</div>
+                </div>
+
+                <div class="result-card">
                     <div class="result-label">Opportunities Needed (Pipeline)</div>
                     <div class="result-value" id="opportunitiesNeeded">0</div>
                 </div>
@@ -525,6 +531,7 @@
             const opportunitiesNeeded = dealsNeeded / (closeRate / 100);
             const leadsNeeded = opportunitiesNeeded / 0.25; // 25% lead-to-opp rate
             const outreachVolume = leadsNeeded / 0.03; // 3% response rate
+            const emailsNeeded = leadsNeeded / 0.006; // 20% open rate x 3% reply rate = 0.6% conversion
             const dailyQuota = Math.round(outreachVolume / 20); // 20 working days
 
             // Calculate timeline
@@ -540,6 +547,7 @@
             document.getElementById('dealsNeeded').textContent = Math.round(dealsNeeded * 10) / 10;
             document.getElementById('timeline').textContent = timeline + ' mo';
             document.getElementById('leadsNeeded').textContent = Math.round(leadsNeeded);
+            document.getElementById('emailsNeeded').textContent = Math.round(emailsNeeded).toLocaleString();
             document.getElementById('opportunitiesNeeded').textContent = Math.round(opportunitiesNeeded);
             document.getElementById('outreachVolume').textContent = Math.round(outreachVolume).toLocaleString();
             document.getElementById('dailyQuota').textContent = dailyQuota;
