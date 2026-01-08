@@ -13,7 +13,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1A1A1A;
             min-height: 100vh;
             padding: 20px;
             line-height: 1.6;
@@ -24,15 +24,22 @@
             margin: 0 auto;
             background: white;
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             overflow: hidden;
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1A1A1A;
             color: white;
             padding: 40px 30px;
             text-align: center;
+            position: relative;
+        }
+
+        .header-logo {
+            width: 80px;
+            height: auto;
+            margin-bottom: 20px;
         }
 
         .header h1 {
@@ -41,9 +48,14 @@
             font-weight: 700;
         }
 
+        .header h1 span {
+            color: #E63329;
+        }
+
         .header p {
             font-size: 18px;
             opacity: 0.95;
+            color: #ccc;
         }
 
         .content {
@@ -57,10 +69,10 @@
         .section-title {
             font-size: 20px;
             font-weight: 600;
-            color: #2d3748;
+            color: #1A1A1A;
             margin-bottom: 20px;
             padding-bottom: 10px;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 3px solid #E63329;
         }
 
         .input-group {
@@ -71,7 +83,7 @@
             display: block;
             font-size: 16px;
             font-weight: 500;
-            color: #4a5568;
+            color: #333333;
             margin-bottom: 8px;
         }
 
@@ -86,13 +98,13 @@
 
         .input-group input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #E63329;
+            box-shadow: 0 0 0 3px rgba(230, 51, 41, 0.1);
         }
 
         .input-helper {
             font-size: 14px;
-            color: #718096;
+            color: #666666;
             margin-top: 5px;
         }
 
@@ -113,23 +125,23 @@
             padding: 20px;
             border-radius: 10px;
             margin-bottom: 15px;
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #E63329;
         }
 
         .result-label {
             font-size: 14px;
-            color: #718096;
+            color: #666666;
             margin-bottom: 5px;
         }
 
         .result-value {
             font-size: 28px;
             font-weight: 700;
-            color: #2d3748;
+            color: #1A1A1A;
         }
 
         .result-value.highlight {
-            color: #667eea;
+            color: #E63329;
         }
 
         .result-value.danger {
@@ -141,7 +153,7 @@
         }
 
         .bottleneck {
-            background: linear-gradient(135deg, #f56565 0%, #ed8936 100%);
+            background: linear-gradient(135deg, #E63329 0%, #B22D25 100%);
             color: white;
             padding: 25px;
             border-radius: 15px;
@@ -171,28 +183,28 @@
         }
 
         .recommendation {
-            background: #edf2f7;
+            background: #f7f7f7;
             padding: 20px;
             border-radius: 10px;
             margin-top: 20px;
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #E63329;
         }
 
         .recommendation h4 {
             font-size: 16px;
-            color: #2d3748;
+            color: #1A1A1A;
             margin-bottom: 10px;
             font-weight: 600;
         }
 
         .recommendation p {
             font-size: 15px;
-            color: #4a5568;
+            color: #333333;
             line-height: 1.6;
         }
 
         .cta-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #1A1A1A;
             color: white;
             padding: 30px;
             border-radius: 15px;
@@ -205,16 +217,21 @@
             margin-bottom: 15px;
         }
 
+        .cta-section h3 span {
+            color: #E63329;
+        }
+
         .cta-section p {
             font-size: 16px;
             margin-bottom: 20px;
             opacity: 0.95;
+            color: #ccc;
         }
 
         .cta-button {
             display: inline-block;
-            background: white;
-            color: #667eea;
+            background: #E63329;
+            color: white;
             padding: 15px 40px;
             border-radius: 10px;
             text-decoration: none;
@@ -224,8 +241,9 @@
         }
 
         .cta-button:hover {
+            background: #B22D25;
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 25px rgba(230, 51, 41, 0.3);
         }
 
         .metric-grid {
@@ -240,18 +258,19 @@
             padding: 20px;
             border-radius: 10px;
             text-align: center;
+            border: 1px solid #e2e8f0;
         }
 
         .metric-card .label {
             font-size: 13px;
-            color: #718096;
+            color: #666666;
             margin-bottom: 8px;
         }
 
         .metric-card .value {
             font-size: 24px;
             font-weight: 700;
-            color: #667eea;
+            color: #E63329;
         }
 
         .benchmark {
@@ -264,7 +283,7 @@
         .benchmark h4 {
             font-size: 16px;
             margin-bottom: 15px;
-            color: #2d3748;
+            color: #1A1A1A;
         }
 
         .benchmark-bar {
@@ -289,7 +308,7 @@
         }
 
         .benchmark-fill.poor {
-            background: linear-gradient(90deg, #f56565 0%, #ed8936 100%);
+            background: linear-gradient(90deg, #E63329 0%, #ed8936 100%);
         }
 
         .benchmark-fill.average {
@@ -301,14 +320,22 @@
         }
 
         .benchmark-fill.excellent {
-            background: linear-gradient(90deg, #38b2ac 0%, #667eea 100%);
+            background: linear-gradient(90deg, #38b2ac 0%, #E63329 100%);
         }
 
         .footer {
             text-align: center;
             padding: 30px;
-            color: #718096;
+            background: #1A1A1A;
+            color: #999;
             font-size: 14px;
+        }
+
+        .footer-logo {
+            width: 60px;
+            height: auto;
+            margin-bottom: 15px;
+            opacity: 0.8;
         }
 
         @media (max-width: 600px) {
@@ -343,7 +370,8 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>📊 B2B Pipeline Gap Calculator</h1>
+            <img src="logo.png" alt="Kaizen" class="header-logo">
+            <h1>B2B <span>Pipeline Gap</span> Calculator</h1>
             <p>Know exactly how many leads you need to hit your revenue goal</p>
         </div>
 
@@ -354,19 +382,19 @@
                 <div class="input-group">
                     <label for="currentRevenue">What's your current monthly revenue?</label>
                     <input type="number" id="currentRevenue" placeholder="50000" min="0" step="1000">
-                    <div class="input-helper">Enter in euros (€). Example: 50000 for €50K/month</div>
+                    <div class="input-helper">Enter in euros. Example: 50000 for 50K/month</div>
                 </div>
 
                 <div class="input-group">
                     <label for="revenueGoal">What's your 12-month revenue goal?</label>
                     <input type="number" id="revenueGoal" placeholder="1500000" min="0" step="10000">
-                    <div class="input-helper">Total revenue target for next 12 months. Example: 1500000 for €1.5M</div>
+                    <div class="input-helper">Total revenue target for next 12 months. Example: 1500000 for 1.5M</div>
                 </div>
 
                 <div class="input-group">
                     <label for="dealSize">What's your average deal size?</label>
                     <input type="number" id="dealSize" placeholder="15000" min="1" step="1000">
-                    <div class="input-helper">Average value per closed deal. Example: 15000 for €15K deals</div>
+                    <div class="input-helper">Average value per closed deal. Example: 15000 for 15K deals</div>
                 </div>
 
                 <div class="input-group">
@@ -382,11 +410,11 @@
                 <div class="metric-grid">
                     <div class="metric-card">
                         <div class="label">Monthly Target</div>
-                        <div class="value" id="monthlyTarget">€0</div>
+                        <div class="value" id="monthlyTarget">0</div>
                     </div>
                     <div class="metric-card">
                         <div class="label">Monthly Gap</div>
-                        <div class="value" id="monthlyGap">€0</div>
+                        <div class="value" id="monthlyGap">0</div>
                     </div>
                     <div class="metric-card">
                         <div class="label">Deals Needed</div>
@@ -428,12 +456,12 @@
                 </div>
 
                 <div class="bottleneck" id="bottleneck">
-                    <h3><span class="icon">⚠️</span> Your Primary Bottleneck</h3>
+                    <h3>Your Primary Bottleneck</h3>
                     <p id="bottleneckText">Calculating...</p>
                 </div>
 
                 <div class="recommendation">
-                    <h4>🎯 What To Focus On</h4>
+                    <h4>What To Focus On</h4>
                     <p id="recommendation">Loading recommendations...</p>
                 </div>
 
@@ -442,19 +470,20 @@
                     <p>We build done-for-you lead generation systems for technical B2B companies.<br>
                     No agencies. No guesswork. Just qualified prospects showing up in your inbox.</p>
                     <a href="#" class="cta-button" onclick="alert('Book a call at: [YOUR CALENDLY LINK]'); return false;">
-                        📅 Book 15-Min Strategy Call
+                        Book 15-Min Strategy Call
                     </a>
-                    <p style="margin-top: 20px; font-size: 14px; opacity: 0.9;">
-                        "Kaizen built us a €3M pipeline in 18 months. We went from feast-or-famine to predictable growth."<br>
-                        <strong>— Axabio, Biotech Scale-Up</strong>
+                    <p style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
+                        "Kaizen built us a 3M pipeline in 18 months. We went from feast-or-famine to predictable growth."<br>
+                        <strong style="color: #E63329;">- Axabio, Biotech Scale-Up</strong>
                     </p>
                 </div>
             </div>
         </div>
 
         <div class="footer">
-            <p>Created by Kaizen | B2B Marketing That Actually Works<br>
-            <small>© 2025 All rights reserved</small></p>
+            <img src="logo.png" alt="Kaizen" class="footer-logo">
+            <p>B2B Marketing That Actually Works<br>
+            <small>2025 Kaizen. All rights reserved.</small></p>
         </div>
     </div>
 
@@ -525,11 +554,11 @@
 
         function formatCurrency(value) {
             if (value >= 1000000) {
-                return '€' + (value / 1000000).toFixed(1) + 'M';
+                return (value / 1000000).toFixed(1) + 'M';
             } else if (value >= 1000) {
-                return '€' + (value / 1000).toFixed(0) + 'K';
+                return (value / 1000).toFixed(0) + 'K';
             } else {
-                return '€' + Math.round(value).toLocaleString();
+                return Math.round(value).toLocaleString();
             }
         }
 
@@ -593,16 +622,6 @@
             bottleneckText.textContent = bottleneck;
             recommendationText.textContent = recommendation;
         }
-
-        // Initialize with example values (optional)
-        // Uncomment to pre-fill for demo
-        /*
-        inputs.currentRevenue.value = 50000;
-        inputs.revenueGoal.value = 1500000;
-        inputs.dealSize.value = 15000;
-        inputs.closeRate.value = 20;
-        calculate();
-        */
     </script>
 </body>
 </html>
