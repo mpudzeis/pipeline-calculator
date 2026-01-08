@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B Pipeline Gap Calculator | Kaizen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .input-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-helper {
+            font-size: 14px;
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        .results-section {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-label {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+
+        .result-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .result-value.highlight {
+            color: #667eea;
+        }
+
+        .result-value.danger {
+            color: #f56565;
+        }
+
+        .result-value.success {
+            color: #48bb78;
+        }
+
+        .bottleneck {
+            background: linear-gradient(135deg, #f56565 0%, #ed8936 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .bottleneck.warning {
+            background: linear-gradient(135deg, #ed8936 0%, #ecc94b 100%);
+        }
+
+        .bottleneck.success {
+            background: linear-gradient(135deg, #48bb78 0%, #38b2ac 100%);
+        }
+
+        .bottleneck h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bottleneck p {
+            font-size: 16px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .recommendation {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .recommendation h4 {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .recommendation p {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .cta-section h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-card .label {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .benchmark {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .benchmark h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .benchmark-bar {
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .benchmark-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78 0%, #38b2ac 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .benchmark-fill.poor {
+            background: linear-gradient(90deg, #f56565 0%, #ed8936 100%);
+        }
+
+        .benchmark-fill.average {
+            background: linear-gradient(90deg, #ed8936 0%, #ecc94b 100%);
+        }
+
+        .benchmark-fill.good {
+            background: linear-gradient(90deg, #48bb78 0%, #38b2ac 100%);
+        }
+
+        .benchmark-fill.excellent {
+            background: linear-gradient(90deg, #38b2ac 0%, #667eea 100%);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .result-value {
+                font-size: 22px;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 B2B Pipeline Gap Calculator</h1>
+            <p>Know exactly how many leads you need to hit your revenue goal</p>
+        </div>
+
+        <div class="content">
+            <div class="input-section">
+                <h2 class="section-title">Your Current Situation</h2>
+
+                <div class="input-group">
+                    <label for="currentRevenue">What's your current monthly revenue?</label>
+                    <input type="number" id="currentRevenue" placeholder="50000" min="0" step="1000">
+                    <div class="input-helper">Enter in euros (€). Example: 50000 for €50K/month</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="revenueGoal">What's your 12-month revenue goal?</label>
+                    <input type="number" id="revenueGoal" placeholder="1500000" min="0" step="10000">
+                    <div class="input-helper">Total revenue target for next 12 months. Example: 1500000 for €1.5M</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="dealSize">What's your average deal size?</label>
+                    <input type="number" id="dealSize" placeholder="15000" min="1" step="1000">
+                    <div class="input-helper">Average value per closed deal. Example: 15000 for €15K deals</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="closeRate">What's your current close rate?</label>
+                    <input type="number" id="closeRate" placeholder="20" min="0" max="100" step="1">
+                    <div class="input-helper">Percentage of opportunities that become customers. Example: 20 for 20%</div>
+                </div>
+            </div>
+
+            <div class="results-section" id="results">
+                <h2 class="section-title">Your Numbers</h2>
+
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="label">Monthly Target</div>
+                        <div class="value" id="monthlyTarget">€0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">Monthly Gap</div>
+                        <div class="value" id="monthlyGap">€0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">Deals Needed</div>
+                        <div class="value" id="dealsNeeded">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">Timeline to Goal</div>
+                        <div class="value" id="timeline">0 mo</div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Leads Needed Per Month</div>
+                    <div class="result-value highlight" id="leadsNeeded">0</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Opportunities Needed (Pipeline)</div>
+                    <div class="result-value" id="opportunitiesNeeded">0</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Outreach Volume Required (Monthly)</div>
+                    <div class="result-value" id="outreachVolume">0</div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-label">Daily Outreach Quota</div>
+                    <div class="result-value" id="dailyQuota">0</div>
+                    <div class="input-helper">Based on 20 working days per month</div>
+                </div>
+
+                <div class="benchmark">
+                    <h4>How You Compare (Close Rate)</h4>
+                    <div class="benchmark-bar">
+                        <div class="benchmark-fill" id="benchmarkBar">0%</div>
+                    </div>
+                    <div class="input-helper" style="margin-top: 10px;" id="benchmarkText">Industry average: 15-25%</div>
+                </div>
+
+                <div class="bottleneck" id="bottleneck">
+                    <h3><span class="icon">⚠️</span> Your Primary Bottleneck</h3>
+                    <p id="bottleneckText">Calculating...</p>
+                </div>
+
+                <div class="recommendation">
+                    <h4>🎯 What To Focus On</h4>
+                    <p id="recommendation">Loading recommendations...</p>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Want us to generate these <span id="ctaLeads">X</span> leads for you?</h3>
+                    <p>We build done-for-you lead generation systems for technical B2B companies.<br>
+                    No agencies. No guesswork. Just qualified prospects showing up in your inbox.</p>
+                    <a href="#" class="cta-button" onclick="alert('Book a call at: [YOUR CALENDLY LINK]'); return false;">
+                        📅 Book 15-Min Strategy Call
+                    </a>
+                    <p style="margin-top: 20px; font-size: 14px; opacity: 0.9;">
+                        "Kaizen built us a €3M pipeline in 18 months. We went from feast-or-famine to predictable growth."<br>
+                        <strong>— Axabio, Biotech Scale-Up</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Created by Kaizen | B2B Marketing That Actually Works<br>
+            <small>© 2025 All rights reserved</small></p>
+        </div>
+    </div>
+
+    <script>
+        // Calculator Logic
+        const inputs = {
+            currentRevenue: document.getElementById('currentRevenue'),
+            revenueGoal: document.getElementById('revenueGoal'),
+            dealSize: document.getElementById('dealSize'),
+            closeRate: document.getElementById('closeRate')
+        };
+
+        const results = document.getElementById('results');
+
+        // Add input listeners
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', calculate);
+        });
+
+        function calculate() {
+            // Get values
+            const currentRevenue = parseFloat(inputs.currentRevenue.value) || 0;
+            const revenueGoal = parseFloat(inputs.revenueGoal.value) || 0;
+            const dealSize = parseFloat(inputs.dealSize.value) || 1;
+            const closeRate = parseFloat(inputs.closeRate.value) || 20;
+
+            // Check if we have minimum inputs
+            if (revenueGoal === 0 || dealSize === 0) {
+                results.classList.remove('show');
+                return;
+            }
+
+            results.classList.add('show');
+
+            // Calculate metrics
+            const monthlyTarget = revenueGoal / 12;
+            const monthlyGap = monthlyTarget - currentRevenue;
+            const dealsNeeded = monthlyTarget / dealSize;
+            const opportunitiesNeeded = dealsNeeded / (closeRate / 100);
+            const leadsNeeded = opportunitiesNeeded / 0.25; // 25% lead-to-opp rate
+            const outreachVolume = leadsNeeded / 0.03; // 3% response rate
+            const dailyQuota = Math.round(outreachVolume / 20); // 20 working days
+
+            // Calculate timeline
+            let timeline = 12;
+            if (currentRevenue > 0) {
+                const monthsToGoal = revenueGoal / (currentRevenue * 12);
+                timeline = Math.min(12, Math.ceil(monthsToGoal));
+            }
+
+            // Update display
+            document.getElementById('monthlyTarget').textContent = formatCurrency(monthlyTarget);
+            document.getElementById('monthlyGap').textContent = formatCurrency(monthlyGap);
+            document.getElementById('dealsNeeded').textContent = Math.round(dealsNeeded * 10) / 10;
+            document.getElementById('timeline').textContent = timeline + ' mo';
+            document.getElementById('leadsNeeded').textContent = Math.round(leadsNeeded);
+            document.getElementById('opportunitiesNeeded').textContent = Math.round(opportunitiesNeeded);
+            document.getElementById('outreachVolume').textContent = Math.round(outreachVolume).toLocaleString();
+            document.getElementById('dailyQuota').textContent = dailyQuota;
+            document.getElementById('ctaLeads').textContent = Math.round(leadsNeeded);
+
+            // Update benchmark
+            updateBenchmark(closeRate);
+
+            // Identify bottleneck
+            identifyBottleneck(closeRate, opportunitiesNeeded, currentRevenue, outreachVolume, leadsNeeded);
+        }
+
+        function formatCurrency(value) {
+            if (value >= 1000000) {
+                return '€' + (value / 1000000).toFixed(1) + 'M';
+            } else if (value >= 1000) {
+                return '€' + (value / 1000).toFixed(0) + 'K';
+            } else {
+                return '€' + Math.round(value).toLocaleString();
+            }
+        }
+
+        function updateBenchmark(closeRate) {
+            const bar = document.getElementById('benchmarkBar');
+            const text = document.getElementById('benchmarkText');
+
+            let percentage = Math.min(100, (closeRate / 30) * 100);
+            let rating = '';
+            let className = '';
+
+            if (closeRate < 10) {
+                rating = 'Needs Improvement';
+                className = 'poor';
+            } else if (closeRate < 20) {
+                rating = 'Average';
+                className = 'average';
+            } else if (closeRate < 30) {
+                rating = 'Good';
+                className = 'good';
+            } else {
+                rating = 'Excellent';
+                className = 'excellent';
+            }
+
+            bar.style.width = percentage + '%';
+            bar.className = 'benchmark-fill ' + className;
+            bar.textContent = closeRate + '%';
+            text.textContent = `Your score: ${rating} | Industry average: 15-25%`;
+        }
+
+        function identifyBottleneck(closeRate, opportunitiesNeeded, currentRevenue, outreachVolume, leadsNeeded) {
+            const bottleneckDiv = document.getElementById('bottleneck');
+            const bottleneckText = document.getElementById('bottleneckText');
+            const recommendationText = document.getElementById('recommendation');
+
+            let bottleneck = '';
+            let recommendation = '';
+            let className = '';
+
+            // Determine bottleneck
+            if (closeRate < 15) {
+                bottleneck = 'Close Rate Too Low';
+                recommendation = `Your close rate of ${closeRate}% is below the 20% industry benchmark. Focus on: (1) Better ICP targeting - you're talking to the wrong prospects, (2) Sales training - improve qualification and closing skills, (3) Stronger value proposition - make your offer more compelling. A DFY lead gen system can help you target better-fit prospects who are more likely to close.`;
+                className = '';
+            } else if (opportunitiesNeeded / Math.max(1, currentRevenue) > 5) {
+                bottleneck = 'Not Enough Pipeline';
+                recommendation = `You need ${Math.round(opportunitiesNeeded)} opportunities in your pipeline but likely have fewer. Focus on: (1) Increase outreach volume systematically, (2) Add new lead gen channels beyond what you're doing now, (3) Launch lead magnet campaigns to attract inbound. Our DFY system can generate ${Math.round(opportunitiesNeeded)} qualified opportunities per month consistently.`;
+                className = 'warning';
+            } else if (outreachVolume > 1000) {
+                bottleneck = 'Outreach Volume Unsustainable';
+                recommendation = `Your math requires ${Math.round(outreachVolume).toLocaleString()} outreach attempts per month (${Math.round(outreachVolume/20)} per day). That's unsustainable for a founder. Options: (1) Hire an SDR team, (2) Use a DFY lead gen service like ours, (3) Dramatically improve conversion rates to reduce volume needed. We handle ${Math.round(outreachVolume).toLocaleString()} monthly outreach for clients in your situation.`;
+                className = '';
+            } else {
+                bottleneck = 'On Track';
+                recommendation = `Great news! Your numbers are achievable. You need ${Math.round(leadsNeeded)} leads per month with your ${closeRate}% close rate. Stay consistent with ${Math.round(outreachVolume/20)} daily outreach attempts and you'll hit your goal. Want help maintaining this momentum? We can automate your lead gen so you focus on closing deals instead of finding them.`;
+                className = 'success';
+            }
+
+            bottleneckDiv.className = 'bottleneck ' + className;
+            bottleneckText.textContent = bottleneck;
+            recommendationText.textContent = recommendation;
+        }
+
+        // Initialize with example values (optional)
+        // Uncomment to pre-fill for demo
+        /*
+        inputs.currentRevenue.value = 50000;
+        inputs.revenueGoal.value = 1500000;
+        inputs.dealSize.value = 15000;
+        inputs.closeRate.value = 20;
+        calculate();
+        */
+    </script>
+</body>
+</html>
